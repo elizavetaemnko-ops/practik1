@@ -1,0 +1,31 @@
+# Определяем цвет кармана рулетки по его номеру
+
+MIN_POCKET = 0
+MAX_POCKET = 36
+
+pocket_number = int(input("Введите номер кармана: "))
+
+if not (MIN_POCKET <= pocket_number <= MAX_POCKET):
+    print("ошибка ввода")
+elif pocket_number == MIN_POCKET:
+    print("зеленый")
+elif 1 <= pocket_number <= 10:
+    if pocket_number % 2 != 0:      # нечётный
+        print("красный")
+    else:                            # чётный
+        print("черный")
+elif 11 <= pocket_number <= 18:
+    if pocket_number % 2 != 0:      # нечётный
+        print("черный")
+    else:                            # чётный
+        print("красный")
+elif 19 <= pocket_number <= 28:
+    if pocket_number % 2 != 0:      # нечётный
+        print("красный")
+    else:                            # чётный
+        print("черный")
+else:                                # от 29 до 36
+    if pocket_number % 2 != 0:      # нечётный
+        print("черный")
+    else:                            # чётный
+        print("красный")
