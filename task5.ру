@@ -1,0 +1,23 @@
+# Проверяем, может ли ферзь попасть с первой клетки на вторую одним ходом
+
+MIN_COORD = 1
+MAX_COORD = 8
+
+column1 = int(input("Номер столбца первой клетки: "))
+row1 = int(input("Номер строки первой клетки: "))
+column2 = int(input("Номер столбца второй клетки: "))
+row2 = int(input("Номер строки второй клетки: "))
+
+if not (MIN_COORD <= column1 <= MAX_COORD and MIN_COORD <= row1 <= MAX_COORD and
+        MIN_COORD <= column2 <= MAX_COORD and MIN_COORD <= row2 <= MAX_COORD):
+    print("Ошибка ввода")
+else:
+    # Ферзь ходит по прямой: одна и та же строка, тот же столбец или диагональ
+    same_row = row1 == row2
+    same_column = column1 == column2
+    same_diagonal = abs(column2 - column1) == abs(row2 - row1)
+
+    if same_row or same_column or same_diagonal:
+        print("YES")
+    else:
+        print("NO")
