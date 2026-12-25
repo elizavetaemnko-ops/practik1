@@ -1,0 +1,37 @@
+# Диагностика состояния здоровья по температуре, давлению и пульсу
+
+MIN_NORMAL_TEMP = 36   # нижняя граница нормы температуры
+MAX_NORMAL_TEMP = 37   # верхняя граница нормы температуры
+MIN_NORMAL_PRESSURE = 110
+MAX_NORMAL_PRESSURE = 130
+MIN_NORMAL_PULSE = 60
+MAX_NORMAL_PULSE = 100
+
+temperature = float(input("Введите температуру (°C): "))
+pressure = int(input("Введите верхнее давление: "))
+pulse = int(input("Введите пульс (уд/мин): "))
+
+# Проверка на корректность значений
+if not (30 <= temperature <= 45):
+    print("Ошибка ввода: некорректная температура")
+elif not (60 <= pressure <= 250):
+    print("Ошибка ввода: некорректное давление")
+elif not (0 <= pulse <= 250):
+    print("Ошибка ввода: некорректный пульс")
+else:
+    # Сначала проверяем критичные отклонения — они важнее
+    needs_doctor = (temperature < 35 or temperature > 38 or
+                    pressure < 105 or pressure > 140 or
+                    pulse < 55 or pulse > 110)
+
+    # Лёгкое отклонение от нормы по любому из параметров
+    mild_malaise = (35 <= temperature <= 38 or
+                    105 <= pressure <= 140 or
+                    55 <= pulse <= 110)
+
+    if needs_doctor:
+        print("Требуется врач")
+    elif mild_malaise:
+        print("Лёгкое недомогание")
+    else:
+        print("Нормальное состояние")
