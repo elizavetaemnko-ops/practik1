@@ -1,0 +1,20 @@
+# Проверяем, может ли слон попасть с первой клетки на вторую одним ходом
+
+MIN_COORD = 1
+MAX_COORD = 8
+
+column1 = int(input("Номер столбца первой клетки: "))
+row1 = int(input("Номер строки первой клетки: "))
+column2 = int(input("Номер столбца второй клетки: "))
+row2 = int(input("Номер строки второй клетки: "))
+
+if not (MIN_COORD <= column1 <= MAX_COORD and MIN_COORD <= row1 <= MAX_COORD and
+        MIN_COORD <= column2 <= MAX_COORD and MIN_COORD <= row2 <= MAX_COORD):
+    print("Ошибка ввода")
+else:
+    # Слон ходит по диагонали: смещение по столбцам и строкам
+    # должно совпадать по модулю
+    if abs(column2 - column1) == abs(row2 - row1):
+        print("YES")
+    else:
+        print("NO")
