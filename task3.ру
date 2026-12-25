@@ -1,0 +1,20 @@
+# Проверяем, одного ли цвета две клетки доски
+
+MIN_COORD = 1
+MAX_COORD = 8
+
+column1 = int(input("Номер столбца первой клетки: "))
+row1 = int(input("Номер строки первой клетки: "))
+column2 = int(input("Номер столбца второй клетки: "))
+row2 = int(input("Номер строки второй клетки: "))
+
+if not (MIN_COORD <= column1 <= MAX_COORD and MIN_COORD <= row1 <= MAX_COORD and
+        MIN_COORD <= column2 <= MAX_COORD and MIN_COORD <= row2 <= MAX_COORD):
+    print("Ошибка ввода")
+else:
+    # Клетки одного цвета, если сумма номеров столбца и строки
+    # у обеих клеток имеет одинаковую чётность
+    if (column1 + row1) % 2 == (column2 + row2) % 2:
+        print("YES")
+    else:
+        print("NO")
